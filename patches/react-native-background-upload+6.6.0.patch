@@ -1,0 +1,13 @@
+diff --git a/node_modules/react-native-background-upload/ios/VydiaRNFileUploader.m b/node_modules/react-native-background-upload/ios/VydiaRNFileUploader.m
+index 1111111..2222222 100644
+--- a/node_modules/react-native-background-upload/ios/VydiaRNFileUploader.m
++++ b/node_modules/react-native-background-upload/ios/VydiaRNFileUploader.m
+@@
+-        NSURLSessionConfiguration *sessionConfiguration = [NSURLSessionConfiguration backgroundSessionConfigurationWithIdentifier:BACKGROUND_SESSION_ID];
++        NSURLSessionConfiguration *sessionConfiguration = [NSURLSessionConfiguration backgroundSessionConfigurationWithIdentifier:BACKGROUND_SESSION_ID];
++        if (@available(iOS 11.0, *)) {
++            sessionConfiguration.waitsForConnectivity = YES;
++        }
+         if (groupId != nil && ![groupId isEqualToString:@""]) {
+             sessionConfiguration.sharedContainerIdentifier = groupId;
+         }
